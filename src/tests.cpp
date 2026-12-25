@@ -7,6 +7,8 @@
 
 static int failures = 0, checks = 0;
 static const char* curves = nullptr; // --csv file: also write the time curve of the sphere test
+
+// Compares a value with its expected value and prints one line.
 static void check(const char* what, double value, double expected, double tolerance, const char* unit = "") {
     bool ok = std::abs(value - expected) <= tolerance;
     checks++;
@@ -17,6 +19,7 @@ static void check(const char* what, double value, double expected, double tolera
 }
 static void title(const char* t) { printf("\n%s\n", t); }
 
+// A scene with a camera and nothing in it.
 static Scene emptyScene() {
     Scene s;
     s.camera = {{0, 0, 2}, {0, 0, 0}, 40};
@@ -58,6 +61,7 @@ static void sampling() {
     check("all wavelengths together are white (blue)", white.z, 1, 1e-3);
 }
 
+// The acceleration structure must agree with testing every triangle.
 static void tree() {
     title("Ray tracing");
     Rng rng(5, 1);
@@ -134,6 +138,7 @@ static void slab() {
     }
 }
 
+// A flash in the focus of a parabola leaves as a flat front, so all of it arrives at the same time.
 static void mirror() {
     title("A flash at the focus of a parabolic mirror");
     const Vec focus(0, 0, 0);
@@ -171,6 +176,7 @@ static void mirror() {
     check("the reflected light travels straight ahead: mean |dy|", off, 0, 2e-3);
 }
 
+// What is absorbed plus what escapes has to equal what was sent.
 static void energy() {
     title("Energy");
     for (const char* name : {"bottle", "prism", "focus"}) {
@@ -325,6 +331,7 @@ static void beam() {
     check("arrival time along the beam, largest error", late, 0, .002, "m");
 }
 
+// Checks the brightness of a wall that is seen through glass.
 static void radiance() {
     title("Looking through glass");
     auto wall = [](int mode) {

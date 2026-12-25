@@ -3,6 +3,7 @@
 #include "math.h"
 #include <numeric>
 
+// Built over bounding boxes only. The caller tests the actual shapes during traversal.
 class Bvh {
 public:
     struct Node {

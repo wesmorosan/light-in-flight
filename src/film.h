@@ -3,6 +3,7 @@
 #include "math.h"
 #include <string>
 
+// A plain image with linear colors.
 struct Picture {
     int width = 0, height = 0;
     std::vector<Vec> data;
@@ -12,6 +13,7 @@ struct Picture {
     const Vec& at(int x, int y) const { return data[size_t(y) * width + x]; }
 };
 
+// Radiance per pixel and time slot. Time is measured as optical path length in meters.
 class Film {
 public:
     int width = 0, height = 0, bins = 0;

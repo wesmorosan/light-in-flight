@@ -1,6 +1,9 @@
+// Builds the scenes and intersects rays with them.
+
 #include "scene.h"
 #include <stdexcept>
 
+// Adds a box. With inward set, its faces point to the inside, as for a room.
 void Scene::box(const Vec& lo, const Vec& hi, int s, bool inward) {
     Vec p[8];
     for (int i = 0; i < 8; i++) p[i] = {i & 1 ? hi.x : lo.x, i & 2 ? hi.y : lo.y, i & 4 ? hi.z : lo.z};
@@ -12,6 +15,7 @@ void Scene::box(const Vec& lo, const Vec& hi, int s, bool inward) {
             quad(p[q[0]], p[q[1]], p[q[2]], p[q[3]], s);
 }
 
+// Turns a profile of (x, radius) pairs around the x axis into a mesh with the given number of segments.
 void Scene::revolve(const std::vector<std::pair<double, double>>& f, int around, int s, const Vec& o,
                     bool smooth) {
     size_t n = f.size();
@@ -48,6 +52,7 @@ void Scene::revolve(const std::vector<std::pair<double, double>>& f, int around,
         }
 }
 
+// Builds the acceleration structure. Call it after the last shape was added.
 void Scene::build() {
     std::vector<Box> b;
     for (auto& t : tris_) {
@@ -72,6 +77,7 @@ void Scene::build() {
     bounds.hi = bounds.hi + Vec(.05);
 }
 
+// Finds the nearest hit closer than tmax.
 bool Scene::intersect(const Ray& r, double tmax, Hit& h) const {
     double t = tmax, bu = 0, bv = 0;
     int64_t best = -1;
@@ -275,6 +281,8 @@ static Scene focus() {
 }
 
 std::vector<std::string> sceneNames() { return {"bottle", "prism", "focus"}; }
+
+// Builds one of the scenes from sceneNames(). Throws for any other name.
 Scene makeScene(const std::string& n) {
     Scene s = n == "bottle"  ? bottle()
               : n == "prism" ? prism()

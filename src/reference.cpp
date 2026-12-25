@@ -1,5 +1,8 @@
+// The reference path tracer. It is slow on purpose: simple enough to be trusted when both renderers disagree.
+
 #include "reference.h"
 
+// Follows random paths from the camera and connects every scattering point to the source.
 void renderReference(const Scene& s, Film& film, int samples, uint64_t seed, bool cameraTime, double um) {
     const Source& q = s.source;
     const Vec axis = normalize(q.direction);

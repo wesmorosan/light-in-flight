@@ -1,3 +1,5 @@
+// The two halves of a pass: shooting light into beams and photons, and gathering them along camera rays.
+
 #include "tracer.h"
 
 // CIE 1931 color matching functions, multi-lobe fit by Wyman, Sloan and Shirley (JCGT 2013), then linear
@@ -14,6 +16,8 @@ static Vec spectralRgb(double um) {
     return {3.2406 * X - 1.5372 * Y - .4986 * Z, -.9689 * X + 1.8758 * Y + .0415 * Z,
             .0557 * X - .2040 * Y + 1.0570 * Z};
 }
+
+// Maps u to 400-700 nm. The colors are scaled so that all wavelengths together give white.
 Wavelength sampleWavelength(double u) {
     static const Vec average = [] {
         Vec s;
@@ -26,6 +30,8 @@ Wavelength sampleWavelength(double u) {
     return {um, {c.x / average.x, c.y / average.y, c.z / average.z}};
 }
 
+// Reflects or refracts at a glass surface. "balanced" keeps both branches likely, whatever their share of the
+// light.
 Bounce glassBounce(const Scene& s, const Hit& h, const Vec& d, double um, double u, bool balanced) {
     const Surface& f = s.surfaces[size_t(h.surface)];
     int from = h.front ? f.outside : f.inside, to = h.front ? f.inside : f.outside;
@@ -143,6 +149,8 @@ Tracer::Light Tracer::shoot(int beams, int photons, double um, const Vec& tint, 
 
 // ---------------------------------------------------------------------------------------- lookups
 namespace {
+
+// Hash grid for finding the photons near a point.
 class PhotonGrid {
 public:
     PhotonGrid(std::vector<Photon>& photons, double radius) : r_(radius), inv_(1 / (2 * radius)) {
@@ -204,10 +212,13 @@ private:
     std::vector<Photon> sorted_;
 };
 
+// Part of a beam. Long beams are cut up so that their bounding boxes stay small.
 struct Piece {
     uint32_t beam;
     float from, to;
 }; // long beams are cut up so that their boxes stay small
+
+// Bounding volume hierarchy over the pieces of all beams.
 class BeamTree {
 public:
     BeamTree(const std::vector<Beam>& beams, double radius) : beams_(beams), r_(radius) {

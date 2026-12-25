@@ -14,6 +14,7 @@
 #include <stdexcept>
 namespace fs = std::filesystem;
 
+// Positional words and --name value pairs from the command line.
 struct Options {
     std::vector<std::string> words;
     std::map<std::string, std::string> named;
@@ -27,6 +28,8 @@ struct Options {
     }
     bool has(const char* k) const { return named.count(k) > 0; }
 };
+
+// Splits the command line. A name without a value counts as switched on.
 static Options parse(int argc, char** argv) {
     Options o;
     for (int i = 1; i < argc; i++) {
@@ -44,6 +47,7 @@ static Options parse(int argc, char** argv) {
     return o;
 }
 
+// Writes a film. The four-byte signature lets load() reject other files.
 static void save(const Film& f, const std::string& path) {
     FILE* o = fopen(path.c_str(), "wb");
     if (!o) throw std::runtime_error("Cannot write " + path);
@@ -55,6 +59,8 @@ static void save(const Film& f, const std::string& path) {
     ok = fclose(o) == 0 && ok;
     if (!ok) throw std::runtime_error("The disk is full or cannot be written: " + path);
 }
+
+// Reads a film and checks its signature and size.
 static Film load(const std::string& path) {
     FILE* i = fopen(path.c_str(), "rb");
     if (!i) throw std::runtime_error("Cannot read " + path);
@@ -90,6 +96,8 @@ static Vec display(Vec c) {
     }
     return o;
 }
+
+// Converts a picture to 8 bits, with a little noise against banding.
 static std::vector<uint8_t> bytes(const Picture& p, double exposure) {
     std::vector<uint8_t> o(size_t(p.width) * p.height * 3);
     parallel(p.height, [&](int64_t y, unsigned) {
@@ -106,6 +114,8 @@ static std::vector<uint8_t> bytes(const Picture& p, double exposure) {
     });
     return o;
 }
+
+// Brightness that a share q of the lit pixels stays below. Used to set the exposure.
 static double percentile(const Picture& p, double q) {
     std::vector<double> v;
     for (auto& c : p.data) {
@@ -118,6 +128,7 @@ static double percentile(const Picture& p, double q) {
     return v[k];
 }
 
+// flight render: traces a scene and saves progress along the way.
 static int render(const Options& o) {
     if (o.words.size() < 2) throw std::runtime_error("Which scene? Try: flight list");
     Scene scene = makeScene(o.words[1]);
@@ -187,6 +198,7 @@ static int render(const Options& o) {
     return 0;
 }
 
+// flight develop: turns a film into frames, a steady picture, an arrival map and a streak image.
 static int develop(const Options& o) {
     if (o.words.size() < 2) throw std::runtime_error("Which film? Give a .tof file.");
     Film film = load(o.words[1]);

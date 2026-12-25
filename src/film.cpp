@@ -1,3 +1,5 @@
+// Film storage, tone mapping and PNG output.
+
 #include "film.h"
 #include <cstdio>
 #include <stdexcept>

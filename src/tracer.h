@@ -8,12 +8,15 @@
 #include "film.h"
 #include "scene.h"
 
+// A straight flight of light through a medium.
 struct Beam {
     Vec o, d;
     double length, time;
     Vec power;
     int medium;
 }; // time: optical path from the source to o, in metres
+
+// Light arriving on a matte surface.
 struct Photon {
     Vec p, d, n;
     double time;
@@ -21,6 +24,7 @@ struct Photon {
     int surface;
 };
 
+// Settings of a render.
 struct Settings {
     int width = 640, height = 360, bins = 240, passes = 64;
     uint64_t seed = 1;
@@ -32,12 +36,14 @@ struct Settings {
     std::function<void(int)> progress;
 };
 
+// A wavelength in micrometers and the color it contributes.
 struct Wavelength {
     double um;
     Vec rgb;
 };
 Wavelength sampleWavelength(double u); // averages to white (1, 1, 1) over u
 
+// Renders a scene into a film, one progressive pass after another.
 class Tracer {
 public:
     explicit Tracer(const Scene& s) : scene_(s) {}

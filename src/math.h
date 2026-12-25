@@ -10,6 +10,7 @@
 
 constexpr double PI = 3.14159265358979323846, INF = 1e30, SPEED_OF_LIGHT = 299792458.0; // m/s
 
+// Three doubles, used for points, directions and colors.
 struct Vec {
     double x = 0, y = 0, z = 0;
     Vec() = default;
@@ -52,11 +53,13 @@ inline Vec normalize(const Vec& a) { return a / length(a); }
 inline double maxOf(const Vec& a) { return std::max({a.x, a.y, a.z}); }
 inline double mean(const Vec& a) { return (a.x + a.y + a.z) / 3; }
 
+// Origin and unit direction.
 struct Ray {
     Vec o, d;
     Vec at(double t) const { return o + d * t; }
 };
 
+// Axis-aligned bounding box.
 struct Box {
     Vec lo{INF}, hi{-INF};
     void add(const Vec& p) {
@@ -115,6 +118,8 @@ public:
 private:
     uint64_t state_ = 0, inc_;
 };
+
+// Radical inverse of i in the given base: well-spread sample positions.
 inline double halton(uint64_t i, int base) {
     double f = 1, r = 0;
     while (i) {
@@ -125,6 +130,7 @@ inline double halton(uint64_t i, int base) {
     return r;
 }
 
+// Uniform numbers to directions: cosine-weighted around +z, and uniform over the sphere.
 inline Vec cosineSample(double u, double v) {
     double r = std::sqrt(u), p = 2 * PI * v;
     return {r * std::cos(p), r * std::sin(p), std::sqrt(std::max(0.0, 1 - u))};
@@ -139,6 +145,8 @@ inline double phase(double c, double g) {
     double d = 1 + g * g - 2 * g * c;
     return (1 - g * g) / (4 * PI * d * std::sqrt(d));
 }
+
+// Scattering direction from the Henyey-Greenstein phase function with asymmetry g.
 inline Vec samplePhase(const Vec& d, double g, double u, double v) {
     double c = std::abs(g) < 1e-3 ? 1 - 2 * u
                                   : (1 + g * g - std::pow((1 - g * g) / (1 - g + 2 * g * u), 2)) / (2 * g),
@@ -159,6 +167,7 @@ inline double fresnel(double ci, double eta, double& ct) {
     return (rs * rs + rp * rp) / 2;
 }
 
+// Number of worker threads. By default, two are left free for the rest of the system.
 inline unsigned& threadCount() {
     static unsigned n =
         std::max(1u, std::thread::hardware_concurrency() > 2 ? std::thread::hardware_concurrency() - 2 : 1u);

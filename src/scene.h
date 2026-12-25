@@ -14,12 +14,15 @@ struct Medium {
     double index(double um) const { return a + b / (um * um); }
     double groupIndex(double um) const { return a + 3 * b / (um * um); } // n - lambda dn/dlambda
 };
+
+// What a surface does with light, and the media on both sides of it.
 struct Surface {
     enum Kind { Diffuse, Mirror, Glass } kind = Diffuse;
     Vec color{.7};
     int outside = 0, inside = 0;
 }; // media are only used by Glass
 
+// Nearest intersection, with the geometric normal n and the shading normal ns.
 struct Hit {
     double t = INF;
     Vec p, n, ns;
@@ -27,6 +30,7 @@ struct Hit {
     bool front = true;
 }; // n: geometric, ns: shading, both on the side the ray came from
 
+// The pulsed light source.
 struct Source {
     enum Kind { Laser, Point, Spot } kind = Laser;
     Vec position, direction{1, 0, 0};
@@ -36,6 +40,8 @@ struct Source {
     double power = 1;
     bool white = true;
 };
+
+// Pinhole camera.
 struct Camera {
     Vec eye, target;
     double fov = 40; // vertical, degrees
@@ -46,6 +52,7 @@ struct Camera {
     }
 };
 
+// Shapes, materials, light and camera. Call build() before tracing.
 class Scene {
 public:
     std::vector<Medium> media{{}};

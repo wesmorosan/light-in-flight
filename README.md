@@ -1,5 +1,7 @@
 # Light in Flight
 
+**Author:** [Wes Morosan](https://github.com/WesMorosan) · **Built with:** C++17, no libraries
+
 ![A pulse of light in a glass prism](docs/prism-photo.webp)
 
 A renderer that keeps track of *when* light arrives. It films a pulse of light while it crosses a bottle of
@@ -94,10 +96,10 @@ to run one group. Nearly every check compares with an answer that can be written
 
 ## References
 
-- A. Velten et al. Femto-photography: capturing and visualizing the propagation of light. ACM TOG 32(4), 2013
-- W. Jarosz et al. A comprehensive theory of volumetric radiance estimation using photon points and beams. ACM TOG 30(1), 2011
-- W. Jarosz et al. Progressive photon beams. SIGGRAPH Asia 2011
-- J. Marco et al. Progressive transient photon beams. Computer Graphics Forum 38(6), 2019
-- A. Jarabo et al. A framework for transient rendering. SIGGRAPH Asia 2014
-- C. Wyman, P.-P. Sloan, P. Shirley. Simple analytic approximations to the CIE XYZ color matching functions. JCGT 2(2), 2013
-- B. Bitterli. [Virtual femto photography](https://benedikt-bitterli.me/femto.html)
+1. A. Velten et al. [*Femto-Photography: Capturing and Visualizing the Propagation of Light*](https://web.media.mit.edu/~raskar/trillionfps/). ACM Transactions on Graphics 32(4), 2013
+2. W. Jarosz, D. Nowrouzezahrai, I. Sadeghi, H. W. Jensen. [*A Comprehensive Theory of Volumetric Radiance Estimation Using Photon Points and Beams*](https://wojtek.cs.dartmouth.edu/publications/jarosz11comprehensive.html). ACM Transactions on Graphics 30(1), 2011
+3. W. Jarosz et al. [*Progressive Photon Beams*](https://wojtek.cs.dartmouth.edu/publications/jarosz11progressive.html). SIGGRAPH Asia 2011
+4. J. Marco et al. [*Progressive Transient Photon Beams*](https://wojtek.cs.dartmouth.edu/publications/marco19progressive.html). Computer Graphics Forum 38(6), 2019
+5. A. Jarabo et al. *A Framework for Transient Rendering*. SIGGRAPH Asia 2014
+6. C. Wyman, P.-P. Sloan, P. Shirley. [*Simple Analytic Approximations to the CIE XYZ Color Matching Functions*](https://jcgt.org/published/0002/02/01/). Journal of Computer Graphics Techniques 2(2), 2013
+7. B. Bitterli. [*Virtual Femto Photography*](https://benedikt-bitterli.me/femto.html)
