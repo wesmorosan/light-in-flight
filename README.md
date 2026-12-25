@@ -2,7 +2,7 @@
 
 **Author:** [Wes Morosan](https://github.com/WesMorosan) · **Built with:** C++17, no libraries
 
-![A pulse of light in a glass prism](docs/prism-photo.webp)
+![A beam of white light splits into its colors in a glass prism](docs/cover.webp)
 
 A renderer that keeps track of *when* light arrives. It films a pulse of light while it crosses a bottle of
 cloudy water, splits in a glass prism, or gets focused by a mirror and a glass ball.
@@ -24,7 +24,7 @@ The render above is a quick, grainy preview. The images here come from films of 
 `bottle`, 240 for `focus` and 1200 for `prism`. The last two also went through a filter that smooths colored grain,
 which is not part of this program.
 
-| Every arrival added up | When the light arrives | Streak image |
+| The scene under ordinary light | When the light arrives | Streak image |
 |---|---|---|
 | ![Bottle](docs/bottle-photo.webp) | ![Arrival map](docs/bottle-arrival.webp) | ![Streak](docs/bottle-streak.webp) |
 
