@@ -1,19 +1,19 @@
 # Light in Flight
 
-**Author:** [Wes Morosan](https://github.com/WesMorosan) · **Built with:** C++17, no libraries
-
 ![A beam of white light splits into its colors in a glass prism](docs/cover.webp)
 
-A renderer that keeps track of *when* light arrives. It films a pulse of light while it crosses a bottle of
-cloudy water, splits in a glass prism, or gets focused by a mirror and a glass ball.
+`C++17` · `Progressive photon beams` · `No dependencies`
 
-Everything runs on the processor and is written in C++17. There are no libraries to install.
+A renderer that tracks *when* light arrives, so you can film a light pulse as it crosses a bottle of cloudy
+water, splits in a prism, or gets focused by a mirror and a glass ball. CPU only, plain C++17.
 
-## Quick start
+## Building
 
-You need Windows and Visual Studio 2022 with C++ (any edition). In PowerShell, from this folder:
+Windows with Visual Studio 2022 (C++, any edition). In PowerShell:
 
 ```powershell
+git clone https://github.com/wesmorosan/light-in-flight
+cd light-in-flight
 .\build.bat
 .\tests.exe
 .\flight.exe render bottle --passes 40 --width 400 --height 225 --out results\bottle
@@ -38,7 +38,7 @@ which is not part of this program.
 A long render saves its progress every five minutes. Stop it whenever you like and start the same command
 again: it continues where it left off, and the result is identical down to the last bit.
 
-### Options worth knowing
+### Options
 
 | Option | Meaning |
 |---|---|
@@ -76,7 +76,7 @@ al. (2019). The kernel here acts only in space, never in time.
 ## Tests
 
 `tests.exe` takes about a minute and a half and returns a non-zero exit code if anything fails. Give it a name
-to run one group. Nearly every check compares with an answer that can be written down:
+to run one group. Most checks compare against analytic answers:
 
 - sampling, Fresnel equations, group index and color matching
 - the acceleration structure against brute force
@@ -87,7 +87,7 @@ to run one group. Nearly every check compares with an answer that can be written
 - a laser in fog, against the closed form for single scattering
 - a foggy room with a ball, against the reference path tracer
 
-## Limits
+## Known issues
 
 - Paths add up as brightness, not as waves, so there is no interference or diffraction.
 - Glass and water use Cauchy's two-number formula for the refractive index. The cloudiness of the water is
@@ -103,3 +103,7 @@ to run one group. Nearly every check compares with an answer that can be written
 5. A. Jarabo et al. *A Framework for Transient Rendering*. SIGGRAPH Asia 2014
 6. C. Wyman, P.-P. Sloan, P. Shirley. [*Simple Analytic Approximations to the CIE XYZ Color Matching Functions*](https://jcgt.org/published/0002/02/01/). Journal of Computer Graphics Techniques 2(2), 2013
 7. B. Bitterli. [*Virtual Femto Photography*](https://benedikt-bitterli.me/femto.html)
+
+## License
+
+[MIT](LICENSE)
